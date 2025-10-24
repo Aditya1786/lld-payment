@@ -1,17 +1,23 @@
 package com.aditya;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import com.aditya.gateway.GatewayType;
+import com.aditya.payment.PaymentController;
+import com.aditya.payment.PaymentRequest;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
-    }
+class Main {
+  public static void main(String[] args) {
+    System.out.println("Welcome to Payment Gateway!");
+    PaymentRequest paymentRequest = new PaymentRequest("Aditya", "Vinayak", "INR", 1000, GatewayType.PAYTM);
+    System.out.println("--------------------------------");
+    boolean paymentStatus = PaymentController.getInstance().handlePayment(paymentRequest);
+    System.out.println("Payment Status: " + (paymentStatus ? "Success" : "Failure"));
+    System.out.println("--------------------------------");
+
+
+    PaymentRequest paymentRequest2 = new PaymentRequest("Aditya", "Vinayak", "USD", 2000, GatewayType.RAZORPAY);
+    System.out.println("--------------------------------");
+    boolean paymentStatus2 = PaymentController.getInstance().handlePayment(paymentRequest2);
+    System.out.println("Payment Status: " + (paymentStatus2 ? "Success" : "Failure"));
+    System.out.println("--------------------------------");
+  }
 }
